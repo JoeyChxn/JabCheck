@@ -1,0 +1,62 @@
+name: BoxingFormTrainer
+options:
+  bundleIdPrefix: com.boxingformtrainer
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  BoxingFormTrainer:
+    type: application
+    platform: iOS
+    sources:
+      - BoxingFormTrainer
+    info:
+      path: BoxingFormTrainer/Info.plist
+      properties:
+        CFBundleDisplayName: JabCheck!
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSCameraUsageDescription: JabCheck watches your drills through the camera to spot mistakes. Form analysis runs on your phone. If you turn on "Save round videos", recordings are uploaded privately to your account.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        CognitoRegion: $(COGNITO_REGION)
+        CognitoClientId: $(COGNITO_CLIENT_ID)
+        ApiBaseUrl: $(API_BASE_URL)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.boxingformtrainer.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+  BoxingFormTrainerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - BoxingFormTrainerTests
+    dependencies:
+      - target: BoxingFormTrainer
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.boxingformtrainer.app.tests
+schemes:
+  BoxingFormTrainer:
+    build:
+      targets:
+        BoxingFormTrainer: all
+    test:
+      targets:
+        - BoxingFormTrainerTests

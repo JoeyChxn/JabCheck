@@ -1,0 +1,8 @@
+// Copy to Config.xcconfig and fill in from the CDK stack outputs:
+//   BoxingFormTrainerAuth.Region, BoxingFormTrainerAuth.UserPoolClientId,
+//   BoxingFormTrainerApi.ApiUrl
+// xcconfig treats "//" as a comment, so write the URL as https:/$()/...
+
+COGNITO_REGION = us-east-1
+COGNITO_CLIENT_ID = REPLACE_ME
+API_BASE_URL = https:/$()/REPLACE_ME.execute-api.us-east-1.amazonaws.com/prod/
